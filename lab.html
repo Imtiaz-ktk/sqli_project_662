@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SQLi Security Lab</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: #e2e8f0;
+            margin: 0;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .glow-title {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #22c55e;
+            text-shadow: 0 0 10px #22c55e, 0 0 20px #16a34a;
+        }
+
+        .subtitle {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #94a3b8;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-top: 30px;
+            color: #94a3b8;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* GRID CONTAINER */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* CARD STYLE */
+        .card {
+            background: #1e293b;
+            padding: 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+            position: relative;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: #334155;
+        }
+
+        .title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .desc {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        /* SEVERITY BADGES */
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .low { background: #22c55e; }
+        .medium { background: #facc15; color: #000; }
+        .high { background: #f97316; }
+        .critical { background: #ef4444; }
+
+        /* CATEGORY COLORS */
+        .vulnerable { border-left: 5px solid #ef4444; }
+        .firewall { border-left: 5px solid #facc15; }
+        .secure { border-left: 5px solid #22c55e; }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="glow-title">SQL INJECTION ATTACK</div>
+</div>
+
+
+<div class="section-title">Vulnerable Labs</div>
+<div class="grid">
+
+    <a href="vlogin.php" class="card vulnerable">
+        <div class="badge critical">CRITICAL</div>
+        <div class="title">Vulnerable Login</div>
+        <div class="desc">SQL Injection login form without protection</div>
+    </a>
+
+    <a href="vsearch.php" class="card vulnerable">
+        <div class="badge critical">CRITICAL</div>
+        <div class="title">Vulnerable Search</div>
+        <div class="desc">Search endpoint vulnerable to SQLi</div>
+    </a>
+
+    <a href="vblind.php" class="card vulnerable">
+        <div class="badge critical">CRITICAL</div>
+        <div class="title">Blind SQLi Lab</div>
+        <div class="desc">Time/boolean based blind injection</div>
+    </a>
+
+</div>
+
+
+<div class="section-title">Firewall Protected Labs</div>
+<div class="grid">
+
+    <a href="login.php" class="card firewall">
+        <div class="badge medium">MEDIUM</div>
+        <div class="title">Protected Login</div>
+        <div class="desc">WAF filtered login system</div>
+    </a>
+
+    <a href="search.php" class="card firewall">
+        <div class="badge medium">MEDIUM</div>
+        <div class="title">Protected Search</div>
+        <div class="desc">Input filtered search system</div>
+    </a>
+
+    <a href="blind.php" class="card firewall">
+        <div class="badge medium">MEDIUM</div>
+        <div class="title">Protected Blind SQLi</div>
+        <div class="desc">Basic firewall protection enabled</div>
+    </a>
+
+</div>
+
+
+<div class="section-title">Fully Secure Labs</div>
+<div class="grid">
+
+    <a href="complete_secure_login.php" class="card secure">
+        <div class="badge low">LOW</div>
+        <div class="title">Secure Login</div>
+        <div class="desc">Fully parameterized login system</div>
+    </a>
+
+    <a href="complete_search.php" class="card secure">
+        <div class="badge low">LOW</div>
+        <div class="title">Secure Search</div>
+        <div class="desc">Safe query execution with sanitization</div>
+    </a>
+
+    <a href="complete_blind.php" class="card secure">
+        <div class="badge low">LOW</div>
+        <div class="title">Secure Blind SQLi</div>
+        <div class="desc">Prepared statements + validation</div>
+    </a>
+
+</div>
+
+</body>
+</html>
+
